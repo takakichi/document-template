@@ -1,0 +1,55 @@
+openapi: 3.0.3
+info:
+  title: Business Data Analytics API (SAMPLE ONLY)
+  version: 0.1.0
+  description: >-
+    未承認サンプル。認証・認可の具体方式、金額定義、利用者範囲は要確認。
+servers:
+  - url: https://intranet.example.invalid
+paths:
+  /api/v1/projects/summary:
+    get:
+      summary: プロジェクト別月次損益の取得（仮）
+      operationId: getProjectSummary
+      security:
+        - CorporateAuth: []
+      parameters:
+        - name: fiscalYear
+          in: query
+          required: true
+          schema: {type: integer, minimum: 2000}
+        - name: projectId
+          in: query
+          required: false
+          schema: {type: string}
+      responses:
+        '200':
+          description: 認可範囲内の集計結果
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, lastUpdatedAt]
+                properties:
+                  lastUpdatedAt: {type: string, format: date-time}
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [projectId, fiscalMonth, salesAmount, costAmount]
+                      properties:
+                        projectId: {type: string}
+                        fiscalMonth: {type: string, example: '2026-04'}
+                        salesAmount: {type: number, description: 金額精度は要確認}
+                        costAmount: {type: number, description: 金額精度は要確認}
+        '401': {description: 未認証}
+        '403': {description: 権限なし}
+        '500': {description: サーバエラー}
+components:
+  securitySchemes:
+    CorporateAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: SAMPLE_ONLY
+      description: >-
+        仮の定義。社内Windows認証等を含め実方式決定後に修正すること。

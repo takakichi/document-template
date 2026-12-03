@@ -1,0 +1,25 @@
+# OS / IDE
+.vs/
+.vscode/*.log
+*.user
+*.suo
+Thumbs.db
+.DS_Store
+# Builds and test results
+**/bin/
+**/obj/
+TestResults/
+coverage/
+# Secrets / runtime data
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.log
+/data/
+/output/
+*.parquet
+# Python
+__pycache__/
+*.pyc
